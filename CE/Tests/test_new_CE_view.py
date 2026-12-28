@@ -108,8 +108,7 @@ class NewCEPageTest(CETestBaseClass):
             response = self.client.get(reverse('CE:view', args=self.new_ce_pk))
             self.assertContains(response, 'Test CE')
             self.assertContains(response, '<div id="CE_pictures"')
-            self.assertContains(response,
-                                '<img src="/uploads/CultureEventFiles/%s/images/test_pic1.jpg' % self.new_ce_pk)
+            self.assertContains(response, '<img src="%s"' % new_pic.picture.url)
         finally:
             self.cleanup_test_files(int(self.new_ce_pk))
 
@@ -192,9 +191,9 @@ class NewCEPageTest(CETestBaseClass):
             response = self.client.get(reverse('CE:view', args=self.new_ce_pk))
             self.assertContains(response, 'Test CE')
             self.assertContains(response,
-                                '<audio controls> '
-                                '<source src="/uploads/CultureEventFiles/%s/audio/test_audio1.mp3">'
-                                '</audio>' % self.new_ce_pk)
+                                '<audio controls id="text_%s_audio">\n'
+                                '            <source src="%s">\n'
+                                '        </audio>' % (new_text.pk, new_text.audio.url))
         finally:
             self.cleanup_test_files(int(self.new_ce_pk))
 

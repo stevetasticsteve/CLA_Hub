@@ -138,7 +138,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "data", "uploads")
 MEDIA_URL = "/clahub/uploads/"
 LOGIN_EVERYWHERE = False
 TAGGIT_TAGS_FROM_STRING = "CE.OCM_categories.check_tags_for_OCM"
-FORCE_SCRIPT_NAME = "/clahub"
+# FORCE_SCRIPT_NAME = "/clahub"
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
 CRISPY_TEMPLATE_PACK = "bootstrap4"
 

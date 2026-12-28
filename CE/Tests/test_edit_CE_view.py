@@ -206,10 +206,12 @@ class TestEditPage(CETestBaseClass):
             self.assertIn('test_audio1.mp3', folder_contents, 'Uploaded audio not in upload folder')
 
             # test displayed on view page
+            text = models.Text.objects.get(pk=self.test_text1_pk)
             response = self.client.get(reverse('CE:view', args=self.test_ce1_pk))
             self.assertContains(response,
-                                '<audio controls> <source src="/uploads/CultureEventFiles/%s/'
-                                'audio/test_audio1.mp3"></audio>' % self.test_ce1_pk)
+                                '<audio controls id="text_%s_audio">\n'
+                                '            <source src="%s">\n'
+                                '        </audio>' % (text.pk, text.audio.url))
 
         finally:
             self.cleanup_test_files(int(self.test_ce1_pk))
@@ -254,10 +256,12 @@ class TestEditPage(CETestBaseClass):
             self.assertIn('test_audio2.mp3', folder_contents, 'Uploaded audio not in upload folder')
 
             # test displayed on view page
+            text = models.Text.objects.get(pk=self.test_text1_pk)
             response = self.client.get(reverse('CE:view', args=self.test_ce1_pk))
             self.assertContains(response,
-                                '<audio controls> <source src="/uploads/CultureEventFiles/%s/'
-                                'audio/test_audio2.mp3"></audio>' % self.test_ce1_pk)
+                                '<audio controls id="text_%s_audio">\n'
+                                '            <source src="%s">\n'
+                                '        </audio>' % (text.pk, text.audio.url))
 
         finally:
             self.cleanup_test_files(int(self.test_ce1_pk))

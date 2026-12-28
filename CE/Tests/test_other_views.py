@@ -338,8 +338,8 @@ class TextViewAndGenreTest(TestCase):
         self.assertEqual(len(models.Text.objects.all()), 3, 'setup not functioning')
         response = self.client.get(reverse('CE:texts_home'))
 
-        self.assertContains(response, self.text1.orthographic_text)
-        self.assertContains(response, self.text2.orthographic_text)
+        self.assertContains(response, '<span class="red">ortho</span>1')
+        self.assertContains(response, '<span class="red">ortho</span>2')
         self.assertContains(response, self.text1.ce)
 
     def test_text_genre_with_data_get_response(self):
@@ -350,8 +350,8 @@ class TextViewAndGenreTest(TestCase):
     def test_text_genre_with_data_content(self):
         response = self.client.get(reverse('CE:text_genre', args='1'))
 
-        self.assertContains(response, self.text1.orthographic_text)
-        self.assertNotContains(response, self.text2.orthographic_text)
+        self.assertContains(response, '<span class="red">ortho</span>1')
+        self.assertNotContains(response, '<span class="red">ortho</span>2')
 
     def test_text_genre_no_data_get_response(self):
         response = self.client.get(reverse('CE:text_genre', args='5'))

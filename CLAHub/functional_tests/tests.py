@@ -1,5 +1,11 @@
-from selenium import webdriver
-from selenium.webdriver.support.ui import Select
+import unittest
+
+try:
+    from selenium import webdriver
+    from selenium.webdriver.support.ui import Select
+except ImportError:
+    webdriver = None
+    Select = None
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.contrib.auth import get_user_model
 
@@ -10,6 +16,7 @@ from CLAHub import base_settings
 from CE import models
 
 
+@unittest.skipUnless(webdriver is not None, 'selenium is not installed')
 class SeleniumTests(StaticLiveServerTestCase):
     fixtures = ['CLAHub/fixtures/functional_tests.json']
 

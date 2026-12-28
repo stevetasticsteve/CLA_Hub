@@ -28,3 +28,10 @@ data/uploads/people/thumbnails/.gitkeep
 CLAHub/assets/bootstrap/
 CLAHub/assets/fontawesome/
 lexicon/oxt_extension/dictionaries/kgu_PG.dic
+scripts/
+static/
+staticfiles/
+.python-version
+migrate_orthography.py
+local_settings.py
+CLAHub.json

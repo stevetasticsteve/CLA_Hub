@@ -5,7 +5,7 @@
 <div id="text-__prefix__" class="container-fluid border bg-light"  >
     <br>
     <h3>New text</h3>
-    <div class="form-row">
+    <div class="row g-2">
         <div class="col-sm-4">
             {{ TextForm.empty_form.text_title.label_tag }}
             {{ TextForm.empty_form.text_title }}
@@ -20,7 +20,7 @@
         </div>
     </div>
     <br>
-    <div class="form-row">
+    <div class="row g-2">
         <div class="col-sm-6">
             {{ TextForm.empty_form.speaker_plain_text.label_tag }}
             {{ TextForm.empty_form.speaker_plain_text }}
@@ -31,7 +31,7 @@
         </div>
     </div>
     <br>
-    <div class="form-row">
+    <div class="row g-2">
         <!-- <div class="col-sm-6">
             {{ TextForm.empty_form.phonetic_text.label_tag }}
             {{ TextForm.empty_form.phonetic_text }}
@@ -51,7 +51,7 @@
         <div class="container-fluid border bg-light my-2" id="text-{{ forloop.counter0 }}">
             {{ text_form.id }}
             <h3>Text {{forloop.counter}}</h3>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-4">
                     {{ text_form.text_title.label_tag }}
                     {{ text_form.text_title }}
@@ -66,7 +66,7 @@
                 </div>
             </div>
             <br>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-6">
                     {{ text_form.speaker_plain_text.label_tag }}
                     {{ text_form.speaker_plain_text }}
@@ -77,7 +77,7 @@
                 </div>
             </div>
             <br>
-            <div class="form-row">
+            <div class="row g-2">
                 <!-- <div class="col-sm-6">
                     {{ text_form.phonetic_text.label_tag }}
                     {{ text_form.phonetic_text }}

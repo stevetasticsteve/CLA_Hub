@@ -235,7 +235,7 @@ class OCMHomePageTest(TestCase):
     def test_hyperlink_and_badge_present_for_tagged(self):
         response = self.client.get(reverse('CE:OCM_home'))
         self.assertContains(response, '<a href="tag/1-1-geography-weather">')
-        self.assertContains(response, '<span class="badge badge-primary badge-pill">1</span>')
+        self.assertContains(response, '<span class="badge text-bg-primary rounded-pill">1</span>')
 
     def test_hyperlink_and_badge_absent_for_untagged(self):
         response = self.client.get(reverse('CE:OCM_home'))

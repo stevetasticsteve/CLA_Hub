@@ -4,7 +4,7 @@
 <script type="text/html" id="visit-template">
 <div id="visit-__prefix__" class="container-fluid border bg-light">
     <div class="container-fluid border bg-light" id="NewVisit-{{ forloop.counter0 }}">
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-4">
                     {{ VisitForm.empty_form.team_present.label_tag }}
                     {{ VisitForm.empty_form.team_present }}
@@ -34,7 +34,7 @@
         {% for p_form in VisitForm %}
         <div class="container-fluid border bg-light" id="visit-{{ forloop.counter0 }}">
             {{ p_form.id }}
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-4">
                     {{ p_form.team_present.label_tag }}
                     {{ p_form.team_present }}

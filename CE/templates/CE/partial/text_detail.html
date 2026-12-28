@@ -26,19 +26,19 @@
         {% if text.phonetic_text %}
         <strong>Phonetic text</strong>
         {% if text.phonetic_standard == '1' %}
-        <span class="badge badge-danger">Unchecked</span>
+        <span class="badge text-bg-danger">Unchecked</span>
         {% endif %}
         {% if text.phonetic_standard == '2' %}
-        <span class="badge badge-warning">Double checked by author</span>
+        <span class="badge text-bg-warning">Double checked by author</span>
         {% endif %}
         {% if text.phonetic_standard == '3' %}
-        <span class="badge badge-secondary">Checked by team mate</span>
+        <span class="badge text-bg-secondary">Checked by team mate</span>
         {% endif %}
         {% if text.phonetic_standard == '4' %}
-        <span class="badge badge-primary">Approved by whole team</span>
+        <span class="badge text-bg-primary">Approved by whole team</span>
         {% endif %}
         {% if text.phonetic_standard == '5' %}
-        <span class="badge badge-success">Valid for discourse</span>
+        <span class="badge text-bg-success">Valid for discourse</span>
         {% endif %}
         <p> {{ text.phonetic_text }}</p>
         {% endif %}

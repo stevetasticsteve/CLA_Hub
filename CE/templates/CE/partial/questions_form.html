@@ -4,7 +4,7 @@
 <script type="text/html" id="question-template">
 <div id="question-__prefix__" class="container-fluid border bg-light">
     <h3>New Question</h3>
-        <div class="form-row">
+        <div class="row g-2">
             <div class="col">
                 {{ QuestionForm.empty_form.question.label_tag }}
                 {{ QuestionForm.empty_form.question }}
@@ -23,13 +23,13 @@
     <div id="question-server-items">
         {% for question in QuestionForm %}
         <div>
-            <div class="form-row" id="question-{{ forloop.counter0 }}">
+            <div class="row g-2" id="question-{{ forloop.counter0 }}">
                 {{ question.id }}
                 <div class="col">
                 <strong>Question {{forloop.counter}}</strong>
                 </div>
             </div>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col">
                     {{ question.question.label_tag }}
                     {{ question.question }}

@@ -29,8 +29,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "CE",
     "taggit",
-    "crispy_forms",
-    "crispy_bootstrap4",
 ]
 
 MIDDLEWARE = [
@@ -126,19 +124,16 @@ DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = "/clahub/static/"
 STATICFILES_DIRS = (os.path.join(BASE_DIR, "CLAHub/assets"),)
-STATIC_ROOT = "/home/steve/html/static"
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
-LOGIN_REDIRECT_URL = "/clahub/CE"
-LOGOUT_REDIRECT_URL = "/clahub/CE"
+LOGIN_REDIRECT_URL = "/CE"
+LOGOUT_REDIRECT_URL = "/CE"
 LOGIN_URL = "/clahub/accounts/login/"
 
 MEDIA_ROOT = os.path.join(BASE_DIR, "data", "uploads")
 MEDIA_URL = "/clahub/uploads/"
 LOGIN_EVERYWHERE = False
 TAGGIT_TAGS_FROM_STRING = "CE.OCM_categories.check_tags_for_OCM"
-# FORCE_SCRIPT_NAME = "/clahub"
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
-CRISPY_TEMPLATE_PACK = "bootstrap4"
 
 MESSAGE_TAGS = {
     messages.DEBUG: "alert-info",

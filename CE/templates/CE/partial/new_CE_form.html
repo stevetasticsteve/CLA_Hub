@@ -18,7 +18,7 @@
         <div class="col-sm-6">
             {{Form.tags.label_tag}}
             <small><a href="{% url 'CE:OCM_ref' %}"
-                      target="_blank" rek="noopener noreferer">Tell me about culture tags</a></small>
+                      target="_blank" rel="noopener noreferrer">Tell me about culture tags</a></small>
             {{Form.tags}}
         </div>
     </div>
@@ -26,13 +26,13 @@
         {% include 'CE/partial/visit_form.html' %}
     <div class="row g-2">
         <div class="col">
-            {{Form.description_plain_text.label_tag}} <small>This field supports <a href="{% url 'markdown' %}">markdown</a></small>
+            {{Form.description_plain_text.label_tag}} <small>This field supports markdown</small>
             {{Form.description_plain_text}}
         </div>
         <div class="col">
-            {{Form.differences.label_tag}} <small>This field supports <a href="{% url 'markdown' %}">markdown</a></small>
+            {{Form.differences.label_tag}} <small>This field supports markdown</small>
             {{Form.differences}}
-            {{Form.interpretation.label_tag}} <small>This field supports <a href="{% url 'markdown' %}">markdown</a></small>
+            {{Form.interpretation.label_tag}} <small>This field supports markdown</small>
             {{Form.interpretation}}
             Add pictures:
             {{Form.picture}}

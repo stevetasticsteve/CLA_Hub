@@ -66,18 +66,21 @@
 
 <!--Script to make new form appear-->
 <script>
-$(document).ready(function() {
-    $('.add-visit').click(function(ev) {
-        ev.preventDefault();
-        var count = $('#visit-form-container').children().length + $('#visit-server-items').children().length -1;
-        <!--        Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1  -->
-        var tmplMarkup = $('#visit-template').html();
-        var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
-        $('div#visit-form-container').append(compiledTmpl);
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.add-visit').forEach(function(btn) {
+        btn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            var container = document.getElementById('visit-form-container');
+            var serverItems = document.getElementById('visit-server-items');
+            var count = container.children.length + serverItems.children.length - 1;
+            // Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1
+            var tmplMarkup = document.getElementById('visit-template').innerHTML;
+            var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
+            container.insertAdjacentHTML('beforeend', compiledTmpl);
 
-        // update form count
-        $('#id_visit-TOTAL_FORMS').attr('value', count+1);
-
+            // update form count
+            document.getElementById('id_visit-TOTAL_FORMS').value = count + 1;
+        });
     });
 });
 </script>

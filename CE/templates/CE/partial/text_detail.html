@@ -9,12 +9,6 @@
             </strong></ul>
         {% endif %}
 
-        {% if text.speaker %}
-        {% autoescape off %}
-        <ul><strong>Speaker: {{ text.speaker }}</strong></ul>
-        {% endautoescape %}
-        {% endif %}
-
         {% if text.audio %}
         <p></p>
         <audio controls id="text_{{text.id}}_audio">

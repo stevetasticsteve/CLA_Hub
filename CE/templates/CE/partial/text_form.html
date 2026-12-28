@@ -1,6 +1,5 @@
 {{ TextForm.management_form }}
 <h2>Texts</h2>
-<small>CLAHub has some automatic <a href="{% url 'text_features' %}">text features</a></small>
 <script type="text/html" id="text-template">
 <div id="text-__prefix__" class="container-fluid border bg-light"  >
     <br>
@@ -99,24 +98,28 @@
 <br>
 <!--Script to make new form appear-->
 <script>
-$(document).ready(function() {
-    $('.add-text').click(function(ev) {
-        ev.preventDefault();
-        var count = $('#text-form-container').children().length + $('#text-server-items').children().length -1;
-<!--        Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1  -->
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.add-text').forEach(function(btn) {
+        btn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            var container = document.getElementById('text-form-container');
+            var serverItems = document.getElementById('text-server-items');
+            var count = container.children.length + serverItems.children.length - 1;
+            // Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1
 
-        var tmplMarkup = $('#text-template').html();
-        var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
-        $('div#text-form-container').append(compiledTmpl);
+            var tmplMarkup = document.getElementById('text-template').innerHTML;
+            var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
+            container.insertAdjacentHTML('beforeend', compiledTmpl);
 
-        // update form count
-        $('#id_text-TOTAL_FORMS').attr('value', count+1);
+            // update form count
+            document.getElementById('id_text-TOTAL_FORMS').value = count + 1;
 
-        // some animate to scroll to view our new form
-        var newDiv = 'text-' + count
-        $('html, body').animate({
-                scrollTop: $(`div#${newDiv}`).position().top-10
-            }, 800);
+            // smooth scroll to view our new form
+            var newDiv = document.getElementById('text-' + count);
+            if (newDiv) {
+                newDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
     });
 });
 </script>

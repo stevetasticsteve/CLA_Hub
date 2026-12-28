@@ -135,7 +135,6 @@ def edit(request, pk):
     return render(request, template, context)
 
 
-# todo upload multiple files at once
 # todo changing pictures
 # todo rotating pictures
 

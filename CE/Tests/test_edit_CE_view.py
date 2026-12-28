@@ -305,6 +305,25 @@ class TestEditPage(CETestBaseClass):
         finally:
             self.cleanup_test_files(self.test_ce1_pk)
 
+    def test_can_add_multiple_pictures(self):
+        try:
+            before_uploads = self.get_number_of_uploaded_images(self.test_ce1_pk)
+            post_data = self.standard_post
+            post_data['picture'] = self.get_test_pictures()
+            response = self.client.post(reverse('CE:edit', args=self.test_ce1_pk),
+                                        data=post_data, follow=True)
+
+            self.assertRedirects(response, reverse('CE:view', args=self.test_ce1_pk))
+            # test pics in .db
+            pictures = models.Picture.objects.filter(ce=self.test_ce1_pk).order_by('pk')
+            self.assertEqual([str(p.picture) for p in pictures],
+                             ['CultureEventFiles/%s/images/test_pic1.jpg' % self.test_ce1_pk,
+                              'CultureEventFiles/%s/images/test_pic2.jpg' % self.test_ce1_pk])
+            # test pics on file system
+            self.assertEqual(self.get_number_of_uploaded_images(self.test_ce1_pk), before_uploads + 2)
+        finally:
+            self.cleanup_test_files(self.test_ce1_pk)
+
     def test_preexisting_pic_ignored(self):
         try:
             with open(self.test_pic1_path, 'rb') as file:

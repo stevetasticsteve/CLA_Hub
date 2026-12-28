@@ -20,8 +20,7 @@ def set_text_tags_attributes():
     """Set which html tags and attributes are allowable for showing in
     texts."""
     allowed_attributes = {
-        tag: list(attrs)
-        for tag, attrs in bleach.sanitizer.ALLOWED_ATTRIBUTES.items()
+        tag: list(attrs) for tag, attrs in bleach.sanitizer.ALLOWED_ATTRIBUTES.items()
     }
 
     #: Set of allowed tags

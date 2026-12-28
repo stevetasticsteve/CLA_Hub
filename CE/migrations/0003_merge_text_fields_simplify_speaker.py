@@ -35,7 +35,6 @@ def merge_text_fields_and_clean_speaker(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("CE", "0002_example_CE_data"),
     ]

@@ -67,8 +67,7 @@ class SeleniumTests(StaticLiveServerTestCase):
             'text_title1': 'New text 1',
             'text_title2': 'New text 2',
             'speaker': 'Steve',
-            'phonetic_text': 'foᵘnɛtɪks',
-            'orthographic_text': 'phonetics',
+            'transcription': 'phonetics',
             'discourse_type': '1',
             'phonetic_standard': '2',
             'Q1': 'Q1',
@@ -135,10 +134,9 @@ class SeleniumTests(StaticLiveServerTestCase):
             # Fill in texts form
             self.selenium.find_element_by_id('add-text-button').click()
             self.selenium.find_element_by_id("id_text-0-text_title").send_keys(self.test_data['text_title1'])
-            self.selenium.find_element_by_id("id_text-0-speaker_plain_text").send_keys(self.test_data['speaker'])
-            self.selenium.find_element_by_id("id_text-0-phonetic_text").send_keys(self.test_data['phonetic_text'])
-            self.selenium.find_element_by_id("id_text-0-orthographic_text").send_keys(
-                self.test_data['orthographic_text'])
+            self.selenium.find_element_by_id("id_text-0-speaker").send_keys(self.test_data['speaker'])
+            self.selenium.find_element_by_id("id_text-0-transcription").send_keys(
+                self.test_data['transcription'])
             Select(self.selenium.find_element_by_id("id_text-0-discourse_type")).select_by_visible_text('Narrative')
             Select(self.selenium.find_element_by_id("id_text-0-phonetic_standard")). \
                 select_by_visible_text('Double checked by author')
@@ -146,10 +144,9 @@ class SeleniumTests(StaticLiveServerTestCase):
 
             self.selenium.find_element_by_id('add-text-button').click()
             self.selenium.find_element_by_id("id_text-1-text_title").send_keys(self.test_data['text_title2'])
-            self.selenium.find_element_by_id("id_text-1-speaker_plain_text").send_keys(self.test_data['speaker'])
-            self.selenium.find_element_by_id("id_text-1-phonetic_text").send_keys(self.test_data['phonetic_text'])
-            self.selenium.find_element_by_id("id_text-1-orthographic_text").send_keys(
-                self.test_data['orthographic_text'])
+            self.selenium.find_element_by_id("id_text-1-speaker").send_keys(self.test_data['speaker'])
+            self.selenium.find_element_by_id("id_text-1-transcription").send_keys(
+                self.test_data['transcription'])
             Select(self.selenium.find_element_by_id("id_text-1-discourse_type")).select_by_visible_text('Narrative')
             Select(self.selenium.find_element_by_id("id_text-1-phonetic_standard")). \
                 select_by_visible_text('Double checked by author')
@@ -191,10 +188,8 @@ class SeleniumTests(StaticLiveServerTestCase):
                              ' Texts form not working - incorrect .db entry text_title')
             self.assertEqual(texts[0].speaker, self.test_data['speaker'],
                              'Texts form not working - incorrect .db entry speaker')
-            self.assertEqual(texts[0].phonetic_text, self.test_data['phonetic_text'],
-                             'Texts form not working - incorrect .db entry phonetic_text')
-            self.assertEqual(texts[0].orthographic_text, self.test_data['orthographic_text'],
-                             'Texts form not working - incorrect .db entry orthographic_text')
+            self.assertEqual(texts[0].transcription, self.test_data['transcription'],
+                             'Texts form not working - incorrect .db entry transcription')
             self.assertEqual(texts[0].phonetic_standard, self.test_data['phonetic_standard'],
                              'Texts form not working - incorrect .db entry phonetic_standard')
             self.assertEqual(texts[0].discourse_type, self.test_data['discourse_type'],
@@ -249,11 +244,9 @@ class SeleniumTests(StaticLiveServerTestCase):
                              self.test_data['text_title1'], 'Edit page displaying wrong info: text title')
             self.assertEqual(self.selenium.find_element_by_id("id_text-1-text_title").get_attribute('value'),
                              self.test_data['text_title2'], 'Edit page displaying wrong info: text title')
-            self.assertEqual(self.selenium.find_element_by_id("id_text-0-phonetic_text").get_attribute('value'),
-                             self.test_data['phonetic_text'], 'Edit page displaying wrong info: phonetic text')
-            self.assertEqual(self.selenium.find_element_by_id("id_text-0-orthographic_text").get_attribute('value'),
-                             self.test_data['orthographic_text'], 'Edit page displaying wrong info: orthographic txt')
-            self.assertEqual(self.selenium.find_element_by_id("id_text-0-speaker_plain_text").get_attribute('value'),
+            self.assertEqual(self.selenium.find_element_by_id("id_text-0-transcription").get_attribute('value'),
+                             self.test_data['transcription'], 'Edit page displaying wrong info: transcription')
+            self.assertEqual(self.selenium.find_element_by_id("id_text-0-speaker").get_attribute('value'),
                              self.test_data['speaker'], 'Edit page displaying wrong info: speaker')
             self.assertEqual(self.selenium.find_element_by_id("id_text-0-discourse_type").get_attribute('value'),
                              self.test_data['discourse_type'], 'Edit page displaying wrong info: discourse type')

@@ -187,16 +187,14 @@ class Text(models.Model):
     ce = models.ForeignKey("CultureEvent", on_delete=models.PROTECT)
     text_title = models.CharField(max_length=50, blank=True)
     audio = models.FileField(upload_to=audio_folder, blank=True)
-    phonetic_text = models.TextField(blank=True)
     phonetic_standard = models.CharField(
         choices=standard, max_length=30, default="1", blank=True
     )
-    orthographic_text = models.TextField(blank=True)
+    transcription = models.TextField(blank=True)
     discourse_type = models.CharField(choices=genres, max_length=15, blank=True)
     date_created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
     last_modified_by = models.CharField(max_length=20, blank=True)
-    speaker_plain_text = models.CharField(max_length=50, blank=True)
     speaker = models.CharField(max_length=80, blank=True)
 
     def save(self):
@@ -204,8 +202,6 @@ class Text(models.Model):
             if tools.check_already_imported(self.audio):
                 # don't duplicate audio in uploads during tests
                 self.audio.upload_to = "temp"  # todo duplicates still added
-        if self.speaker_plain_text:
-            self.speaker = bleach.clean(self.speaker_plain_text)
 
         super(Text, self).save()
 

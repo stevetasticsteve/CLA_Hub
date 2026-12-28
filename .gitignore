@@ -5,12 +5,6 @@ docker_commands.md
 data/CLAHub_database.db
 data/uploads/CultureEventFiles/
 data/uploads/import
-data/uploads/people/medical/*.jpg
-data/uploads/people/medical/*.JPG
-data/uploads/people/profile_pictures/*.jpg
-data/uploads/people/profile_pictures/*.JPG
-data/uploads/people/thumbnails/*.jpg
-data/uploads/people/thumbnails/*.JPG
 venv/
 Logs/
 data_snapshots/
@@ -22,14 +16,10 @@ local_sync**
 settings.json
 data**
 test_highlight.py
-data/uploads/people/profile_pictures/.gitkeep
-data/uploads/people/thumbnails/.gitkeep
 .vscode/
-lexicon/oxt_extension/dictionaries/kgu_PG.dic
 scripts/
 static/
 staticfiles/
 .python-version
-migrate_orthography.py
 local_settings.py
 CLAHub.json

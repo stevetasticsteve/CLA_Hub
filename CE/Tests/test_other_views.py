@@ -62,8 +62,8 @@ class TestViewPage(TestCase):
         ce.save()
         text = models.Text(ce=models.CultureEvent.objects.get(pk=3),
                            audio='musicFile.ogg',
-                           phonetic_text='foᵘnɛtɪks',
-                           orthographic_text='orthographic')
+                           speaker='Steve',
+                           transcription='foᵘnɛtɪks')
         text.save()
 
     def test_view_page(self):
@@ -72,6 +72,7 @@ class TestViewPage(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed('CE/view_CE.html')
         self.assertContains(response, 'Example CE1')
+        self.assertContains(response, 'Speaker: Steve')
         self.assertContains(response, 'foᵘnɛtɪks')
         self.assertContains(response, 'musicFile.ogg')
 
@@ -80,13 +81,15 @@ class TestViewPage(TestCase):
         models.Text(
             ce=ce,
             text_title='Timestamped text',
-            orthographic_text='Hello **World** at 0:01:05',
+            speaker='<script>alert(1)</script>',
+            transcription='Hello **World** at 0:01:05',
         ).save()
         response = self.client.get(reverse('CE:view', args=[ce.pk]))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Hello <strong>World</strong>')
         self.assertContains(response, 'currentTime=65.0')
-        self.assertNotContains(response, 'Checked words in lexicon')
+        self.assertNotContains(response, '<script>alert(1)</script>')
+        self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')
 
     def test_markdown_enabled(self):
         markdown_text = '''
@@ -331,14 +334,14 @@ class TextViewAndGenreTest(TestCase):
                                  last_modified_by='Tester',
                                  phonetic_standard='1',
                                  discourse_type='1',
-                                 orthographic_text='Ortho1',
+                                 transcription='Ortho1',
                                  ce=ce)
         self.text1.save()
         self.text2 = models.Text(text_title='Text 2',
                                  last_modified_by='Tester',
                                  phonetic_standard='2',
                                  discourse_type='2',
-                                 orthographic_text='Ortho2',
+                                 transcription='Ortho2',
                                  ce=ce)
         self.text2.save()
 

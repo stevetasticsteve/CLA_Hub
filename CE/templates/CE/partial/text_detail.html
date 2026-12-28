@@ -9,6 +9,10 @@
             </strong></ul>
         {% endif %}
 
+        {% if text.speaker %}
+        <ul><strong>Speaker: {{ text.speaker }}</strong></ul>
+        {% endif %}
+
         {% if text.audio %}
         <p></p>
         <audio controls id="text_{{text.id}}_audio">
@@ -17,8 +21,8 @@
         <p></p>
         {% endif %}
 
-        {% if text.phonetic_text %}
-        <strong>Phonetic text</strong>
+        {% if text.transcription %}
+        <strong>Transcription</strong>
         {% if text.phonetic_standard == '1' %}
         <span class="badge text-bg-danger">Unchecked</span>
         {% endif %}
@@ -34,12 +38,7 @@
         {% if text.phonetic_standard == '5' %}
         <span class="badge text-bg-success">Valid for discourse</span>
         {% endif %}
-        <p> {{ text.phonetic_text }}</p>
-        {% endif %}
-
-        {% if text.orthographic_text %}
-        <strong>Orthographic text</strong>
-        <p> {{ text.orthographic_text|safe }}</p>
+        <p> {{ text.transcription|safe }}</p>
         {% endif %}
     </div>
 </div>

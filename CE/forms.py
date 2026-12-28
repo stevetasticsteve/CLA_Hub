@@ -149,32 +149,31 @@ class TextForm(forms.ModelForm):
 
     class Meta:
         model = CE.models.Text
-        exclude = ("ce", "DELETE", "last_modified_by", "speaker")
+        exclude = ("ce", "DELETE", "last_modified_by")
         widgets = {
             "audio": forms.ClearableFileInput(
                 attrs={"class": "form-control", "accept": ".mp3, .m4a"}
             ),
-            "speaker_plain_text": forms.TextInput(
+            "speaker": forms.TextInput(
                 attrs={
                     "class": "form-control",
                     "placeholder": "Speaker name",
                 }
             ),
-            "orthographic_text": forms.Textarea(
+            "transcription": forms.Textarea(
                 attrs={"class": "form-control", "rows": 25}
             ),
         }
-        labels = {"speaker_plain_text": "Speaker"}
 
     def save(self, **kwargs):
         # only save the form if user has entered data. Otherwise default fields will be filled in
         # and an entry made despite no user input
         try:
             if (
-                self.cleaned_data["phonetic_text"]
-                or self.cleaned_data["orthographic_text"]
+                self.cleaned_data["transcription"]
                 or self.cleaned_data["audio"]
                 or self.cleaned_data["text_title"]
+                or self.cleaned_data["speaker"]
             ):
                 self.instance.last_modified_by = str(kwargs["request"].user)
                 super(TextForm, self).save()

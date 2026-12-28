@@ -51,7 +51,7 @@ def view(request, pk):
     ce = get_object_or_404(CultureEvent, pk=pk)
     texts = Text.objects.filter(ce=pk)
     for t in texts:
-        t.orthographic_text = CE.utilities.format_text_html(t)
+        t.transcription = CE.utilities.format_text_html(t)
     pictures = Picture.objects.filter(ce=pk)
     visits = Visit.objects.filter(ce=ce)
     questions = Question.objects.filter(ce=ce)
@@ -363,7 +363,7 @@ def texts_home(request):
     template = "CE/texts.html"
     texts = Text.objects.all().order_by("-last_modified")
     for t in texts:
-        t.orthographic_text = CE.utilities.format_text_html(t)
+        t.transcription = CE.utilities.format_text_html(t)
     paginator = Paginator(texts, 25)
     texts = paginator.get_page(request.GET.get("page"))
     context = {
@@ -387,7 +387,7 @@ def text_genre(request, genre):
         return render(request, "404.html")
 
     for t in texts:
-        t.orthographic_text = CE.utilities.format_text_html(t)
+        t.transcription = CE.utilities.format_text_html(t)
 
     paginator = Paginator(texts, 25)
     texts = paginator.get_page(request.GET.get("page"))
@@ -409,7 +409,7 @@ def text_search(request):
         "-last_modified"
     )
     for t in results:
-        t.orthographic_text = CE.utilities.format_text_html(t)
+        t.transcription = CE.utilities.format_text_html(t)
     paginator = Paginator(results, 25)
     results = paginator.get_page(request.GET.get("page"))
     context = {

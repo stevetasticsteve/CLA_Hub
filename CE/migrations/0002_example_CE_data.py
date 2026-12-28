@@ -32,8 +32,9 @@ The wet clothes were put in another bucket again and hung up at the washing line
         file = file.read()
         audio = SimpleUploadedFile(name='example_audio1.mp3', content=file, content_type='audio')
 
-        example_text_1 = models.Text(
-            ce=example_ce_1,
+        Text = apps.get_model('CE', 'Text')
+        example_text_1 = Text(
+            ce_id=example_ce_1.pk,
             text_title='Maryanne talking about doing laundry',
             phonetic_text='''oke fəst mipla ɡo pulapim wara kam kapsaⁱtim insaⁱt lo bakɛt sɛrim wara biloŋ 
             raᵘsim dəti lo rins na mipla fəst mipla wasim dəti bihaⁱn mipla putim ɡo lo sop wara mipla 

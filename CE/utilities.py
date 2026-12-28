@@ -66,7 +66,7 @@ def hyperlink_timestamps(id, text):
 
 def format_text_html(text_obj):
     """Apply markdown and timestamp links and return."""
-    text = hyperlink_timestamps(text_obj.id, text_obj.orthographic_text)
+    text = hyperlink_timestamps(text_obj.id, text_obj.transcription)
 
     allowed_attributes, allowed_tags = set_text_tags_attributes()
     return markdown.markdown(

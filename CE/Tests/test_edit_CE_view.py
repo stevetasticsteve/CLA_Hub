@@ -91,7 +91,7 @@ class TestEditPage(CETestBaseClass):
 
     def test_edit_single_text(self):
         post_data = self.standard_post
-        post_data['text-0-phonetic_text'] = 'Changed'
+        post_data['text-0-transcription'] = 'Changed'
         post_data['text-0-id'] = self.test_text1_pk
         post_data['text-0-ce'] = self.test_ce1_pk
         post_data['text-1-id'] = self.test_text2_pk
@@ -100,14 +100,14 @@ class TestEditPage(CETestBaseClass):
                                     data=post_data, follow=True)
 
         self.assertRedirects(response, reverse('CE:view', args=self.test_ce1_pk))
-        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).phonetic_text, 'Changed',
+        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).transcription, 'Changed',
                          'Text 1 not updated on POST')
-        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).phonetic_text,
-                         self.test_data['phonetic_text'], 'Text 2 mistakenly changed')
+        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).transcription,
+                         self.test_data['transcription'], 'Text 2 mistakenly changed')
 
     def test_edit_second_text(self):
         post_data = self.standard_post
-        post_data['text-1-phonetic_text'] = 'Changed'
+        post_data['text-1-transcription'] = 'Changed'
         post_data['text-0-id'] = self.test_text1_pk
         post_data['text-0-ce'] = self.test_ce1_pk
         post_data['text-1-id'] = self.test_text2_pk
@@ -116,15 +116,15 @@ class TestEditPage(CETestBaseClass):
                                     data=post_data, follow=True)
 
         self.assertRedirects(response, reverse('CE:view', args=self.test_ce1_pk))
-        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).phonetic_text, 'Changed',
+        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).transcription, 'Changed',
                          'Text 2 not updated on POST')
-        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).phonetic_text,
-                         self.test_data['phonetic_text'], 'Text 1 mistakenly changed')
+        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).transcription,
+                         self.test_data['transcription'], 'Text 1 mistakenly changed')
 
     def test_edit_both_texts(self):
         post_data = self.standard_post
-        post_data['text-0-phonetic_text'] = 'Changed1'
-        post_data['text-1-phonetic_text'] = 'Changed2'
+        post_data['text-0-transcription'] = 'Changed1'
+        post_data['text-1-transcription'] = 'Changed2'
         post_data['text-0-id'] = self.test_text1_pk
         post_data['text-0-ce'] = self.test_ce1_pk
         post_data['text-1-id'] = self.test_text2_pk
@@ -133,9 +133,9 @@ class TestEditPage(CETestBaseClass):
                                     data=post_data, follow=True)
 
         self.assertRedirects(response, reverse('CE:view', args=self.test_ce1_pk))
-        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).phonetic_text, 'Changed1',
+        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).transcription, 'Changed1',
                          'Text 1 not updated on POST')
-        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).phonetic_text, 'Changed2',
+        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).transcription, 'Changed2',
                          'Text 2 not updated on POST')
 
     def test_user_adds_empty_text(self):
@@ -155,10 +155,10 @@ class TestEditPage(CETestBaseClass):
             models.Text.objects.get(pk=extra_pk)
 
         # test remaining texts are unchanged
-        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).phonetic_text,
-                         self.test_data['phonetic_text'])
-        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).phonetic_text,
-                         self.test_data['phonetic_text'])
+        self.assertEqual(models.Text.objects.get(pk=self.test_text1_pk).transcription,
+                         self.test_data['transcription'])
+        self.assertEqual(models.Text.objects.get(pk=self.test_text2_pk).transcription,
+                         self.test_data['transcription'])
 
     def test_user_adds_new_text(self):
         num_texts = len(models.Text.objects.all())
@@ -168,14 +168,14 @@ class TestEditPage(CETestBaseClass):
         post_data['text-0-ce'] = self.test_ce1_pk
         post_data['text-1-id'] = self.test_text2_pk
         post_data['text-1-ce'] = self.test_ce1_pk
-        post_data['text-2-phonetic_text'] = 'New'
+        post_data['text-2-transcription'] = 'New'
         response = self.client.post(reverse('CE:edit', args=self.test_ce1_pk),
                                     data=post_data, follow=True)
 
         new_text_pk = str(int(self.test_text2_pk) + 1)
         self.assertRedirects(response, reverse('CE:view', args=self.test_ce1_pk))
         self.assertEqual(len(models.Text.objects.all()), num_texts + 1)
-        self.assertEqual(models.Text.objects.get(pk=new_text_pk).phonetic_text, 'New')
+        self.assertEqual(models.Text.objects.get(pk=new_text_pk).transcription, 'New')
 
     def test_user_can_add_audio(self):
         num_texts = len(models.Text.objects.all())

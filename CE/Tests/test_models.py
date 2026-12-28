@@ -200,19 +200,14 @@ class CEModelTest(TestCase):
 class TextsModelTest(TestCase):
     def test_string_method(self):
         ce = models.CultureEvent(title='Example CE1')
-        text = models.Text(ce=ce, phonetic_text='djaŋɡo', text_title='example text')
+        text = models.Text(ce=ce, transcription='djaŋɡo', text_title='example text')
         self.assertEqual(str(text), 'example text')
 
-    def test_speaker_plain_text_cleaned_without_person_lookup(self):
+    def test_speaker_saved_as_plain_text(self):
         ce = models.CultureEvent.objects.create(title='Speaker CE')
-        text = models.Text(ce=ce, text_title='t1', speaker_plain_text='123')
+        text = models.Text(ce=ce, text_title='t1', speaker='Steve')
         text.save()
-        self.assertEqual(text.speaker, '123')
-
-        text2 = models.Text(ce=ce, text_title='t2', speaker_plain_text='<b>Steve</b><script>x</script>')
-        text2.save()
-        self.assertNotIn('<script>', text2.speaker)
-        self.assertIn('Steve', text2.speaker)
+        self.assertEqual(text.speaker, 'Steve')
 
 
 class TagTests(TestCase):

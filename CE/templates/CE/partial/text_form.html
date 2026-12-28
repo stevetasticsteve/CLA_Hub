@@ -21,8 +21,8 @@
     <br>
     <div class="row g-2">
         <div class="col-sm-6">
-            {{ TextForm.empty_form.speaker_plain_text.label_tag }}
-            {{ TextForm.empty_form.speaker_plain_text }}
+            {{ TextForm.empty_form.speaker.label_tag }}
+            {{ TextForm.empty_form.speaker }}
         </div>
         <div class="col-sm-6">
             {{ TextForm.empty_form.audio.label_tag }}
@@ -31,13 +31,9 @@
     </div>
     <br>
     <div class="row g-2">
-        <!-- <div class="col-sm-6">
-            {{ TextForm.empty_form.phonetic_text.label_tag }}
-            {{ TextForm.empty_form.phonetic_text }}
-        </div> -->
         <div class="col-sm-12">
-            {{ TextForm.empty_form.orthographic_text.label_tag }}
-            {{ TextForm.empty_form.orthographic_text }}
+            {{ TextForm.empty_form.transcription.label_tag }}
+            {{ TextForm.empty_form.transcription }}
         </div>
     </div>
 </div>
@@ -67,8 +63,8 @@
             <br>
             <div class="row g-2">
                 <div class="col-sm-6">
-                    {{ text_form.speaker_plain_text.label_tag }}
-                    {{ text_form.speaker_plain_text }}
+                    {{ text_form.speaker.label_tag }}
+                    {{ text_form.speaker }}
                 </div>
                 <div class="col-sm-6">
                     {{ text_form.audio.label_tag }}
@@ -77,13 +73,9 @@
             </div>
             <br>
             <div class="row g-2">
-                <!-- <div class="col-sm-6">
-                    {{ text_form.phonetic_text.label_tag }}
-                    {{ text_form.phonetic_text }}
-                </div> -->
                 <div class="col-sm-12">
-                    {{ text_form.orthographic_text.label_tag }}
-                    {{ text_form.orthographic_text }}
+                    {{ text_form.transcription.label_tag }}
+                    {{ text_form.transcription }}
                 </div>
             </div>
         </div>

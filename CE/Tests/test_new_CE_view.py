@@ -158,8 +158,8 @@ class NewCEPageTest(CETestBaseClass):
     def test_new_CE_page_can_save_text_with_audio(self):
         try:
             post_data = self.new_post
-            post_data['text-0-phonetic_text'] = 'fʌni foᵘnɛtɪk sɪmbɔlz ŋ tʃ ʒ'
-            post_data['text-0-orthographic_text'] = 'Orthograpic'
+            post_data['text-0-speaker'] = 'Ulumo'
+            post_data['text-0-transcription'] = 'fʌni foᵘnɛtɪk sɪmbɔlz ŋ tʃ ʒ'
             post_data['text-TOTAL_FORMS'] = 1
             with open(self.test_audio1_path, 'rb') as file:
                 file = file.read()
@@ -183,13 +183,14 @@ class NewCEPageTest(CETestBaseClass):
             self.assertIn('test_audio1.mp3', folder_contents, 'Uploaded audio not in upload folder')
             # check Foreign key is correct
             self.assertEqual(new_ce, new_text.ce, 'Foreign key not correct')
-            self.assertEqual('fʌni foᵘnɛtɪk sɪmbɔlz ŋ tʃ ʒ', new_text.phonetic_text,
-                             'Phonetics not correct')
-            self.assertEqual('Orthograpic', new_text.orthographic_text, 'Orthography not correct')
+            self.assertEqual('Ulumo', new_text.speaker, 'Speaker not correct')
+            self.assertEqual('fʌni foᵘnɛtɪk sɪmbɔlz ŋ tʃ ʒ', new_text.transcription,
+                             'Transcription not correct')
 
-            # check audio displayed on view page
+            # check audio and speaker displayed on view page
             response = self.client.get(reverse('CE:view', args=self.new_ce_pk))
             self.assertContains(response, 'Test CE')
+            self.assertContains(response, 'Speaker: Ulumo')
             self.assertContains(response,
                                 '<audio controls id="text_%s_audio">\n'
                                 '            <source src="%s">\n'
@@ -200,8 +201,7 @@ class NewCEPageTest(CETestBaseClass):
     def test_can_add_single_text_if_phonetic_standard_missing(self):
         post_data = self.new_post
         post_data['text-TOTAL_FORMS'] = 1
-        post_data['text-0-phonetic_text'] = 'Phonetics'
-        post_data['text-0-orthographic_text'] = 'Orthographic'
+        post_data['text-0-transcription'] = 'Transcription'
         response = self.client.post(reverse('CE:new'), post_data)
 
         # test new CE added to .db
@@ -212,15 +212,14 @@ class NewCEPageTest(CETestBaseClass):
         # test new text in .db
         texts = models.Text.objects.filter(ce=new_ce)
         self.assertEqual(len(texts), 1, 'New text not added')
-        self.assertEqual(texts[0].orthographic_text, post_data['text-0-orthographic_text'])
+        self.assertEqual(texts[0].transcription, post_data['text-0-transcription'])
         self.assertEqual(texts[0].phonetic_standard, '1', 'Text not marked as unchecked')
         self.assertEqual(texts[0].last_modified_by, 'Tester', 'User info not captured')
 
     def test_can_add_single_text(self):
         post_data = self.new_post
         post_data['text-TOTAL_FORMS'] = 1
-        post_data['text-0-phonetic_text'] = 'phonetic'
-        post_data['text-0-orthographic_text'] = 'orthographic'
+        post_data['text-0-transcription'] = 'transcription'
         post_data['text-0-phonetic_standard'] = '1'
         response = self.client.post(reverse('CE:new'), post_data)
 
@@ -231,17 +230,15 @@ class NewCEPageTest(CETestBaseClass):
         # check text in .db
         texts = models.Text.objects.filter(ce=new_ce)
         self.assertEqual(len(texts), 1, 'New text not added')
-        self.assertEqual(texts[0].orthographic_text, post_data['text-0-orthographic_text'])
+        self.assertEqual(texts[0].transcription, post_data['text-0-transcription'])
         self.assertEqual(texts[0].phonetic_standard, '1')
 
     def test_can_add_multiple_texts(self):
         post_data = self.new_post
         post_data['text-TOTAL_FORMS'] = 2
-        post_data['text-0-phonetic_text'] = 'phonetic1'
-        post_data['text-0-orthographic_text'] = 'orthographic1'
+        post_data['text-0-transcription'] = 'transcription1'
         post_data['text-0-phonetic_standard'] = '1'
-        post_data['text-1-phonetic_text'] = 'phonetic2'
-        post_data['text-1-orthographic_text'] = 'orthographic2'
+        post_data['text-1-transcription'] = 'transcription2'
         post_data['text-1-phonetic_standard'] = '1'
         response = self.client.post(reverse('CE:new'), post_data)
 
@@ -251,15 +248,14 @@ class NewCEPageTest(CETestBaseClass):
 
         texts = models.Text.objects.filter(ce=new_ce)
         self.assertEqual(len(texts), 2, 'There aren\'t two texts in the db')
-        self.assertEqual(texts[1].phonetic_text, post_data['text-1-phonetic_text'])
-        self.assertEqual(texts[0].orthographic_text, post_data['text-0-orthographic_text'])
+        self.assertEqual(texts[1].transcription, post_data['text-1-transcription'])
+        self.assertEqual(texts[0].transcription, post_data['text-0-transcription'])
         self.assertEqual(texts[0].phonetic_standard, '1')
 
     def test_blank_text_not_saved(self):
         post_data = self.new_post
         post_data['text-TOTAL_FORMS'] = 1
-        post_data['text-0-phonetic_text'] = ''
-        post_data['text-0-orthographic_text'] = ''
+        post_data['text-0-transcription'] = ''
         response = self.client.post(reverse('CE:new'), post_data)
 
         # test new CE in .db

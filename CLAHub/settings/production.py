@@ -1,7 +1,14 @@
+import os
+
 from ..base_settings import *
 
-ALLOWED_HOSTS = ["clahub.reachkovol.com"]
-CSRF_TRUSTED_ORIGINS = ["https://clahub.reachkovol.com"]
+# Comma separated list of the domain names or IP addresses CLAHub is served from
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("CLAHUB_HOSTS", "clahub.reachkovol.com").split(",")
+    if host.strip()
+]
+CSRF_TRUSTED_ORIGINS = ["https://" + host for host in ALLOWED_HOSTS]
 SECRET_KEY = "vn2d2Ay46gqUzHFtfnjSrdPzy9ybNNDSCGC5nJbvXqtAmhr6h9i8ccVq"
 
 # HTTPS

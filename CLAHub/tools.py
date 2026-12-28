@@ -5,10 +5,10 @@ import sys
 from io import BytesIO
 
 from PIL import Image, ImageOps
+from django.conf import settings
 from django.core.files.uploadedfile import InMemoryUploadedFile
 
 from CLAHub import base_settings
-from CLAHub.base_settings import BASE_DIR
 from people import models
 
 logger = logging.getLogger("root")
@@ -42,12 +42,11 @@ def import_profiles_from_csv(file_upload):
         logger.info("All data cleared for import")
         for i, profile in enumerate(data, 1):
             picture = os.path.join(
-                BASE_DIR, "uploads", "import", profile[columns["picture"]]
+                settings.MEDIA_ROOT, "import", profile[columns["picture"]]
             )
-            villages = models.Person.villages
-            village = [
-                item[0] for item in villages if item[1] == profile[columns["village"]]
-            ][0]
+            village = models.Village.objects.filter(
+                village_name=profile[columns["village"]]
+            ).first()
             new_profile = models.Person(
                 village=village,
                 name=profile[columns["name"]],
@@ -75,17 +74,13 @@ def check_csv(csv_data, columns):
         for column in csv_data:
             if "" in column:
                 return "missing_data_error"
-        # csv file has the value, not the key to villages. Need to loop though and find the
-        # key that matches the value
-        try:
-            villages = models.Person.villages
-            village = [
-                item[0] for item in villages if item[1] == profile[columns["village"]]
-            ][0]
-        except IndexError:
+        # villages are added through the admin, the csv has to match one of their names
+        if not models.Village.objects.filter(
+            village_name=profile[columns["village"]]
+        ).exists():
             return "village_spelling_error"
         pic_path = os.path.join(
-            BASE_DIR, "uploads", "import", profile[columns["picture"]]
+            settings.MEDIA_ROOT, "import", profile[columns["picture"]]
         )
         pic_exists = os.path.exists(pic_path)
         if not pic_exists:

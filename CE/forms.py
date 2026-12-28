@@ -99,9 +99,7 @@ class CE_EditForm(forms.Form):
         ce.differences = self.cleaned_data["differences"]
         ce.save()
 
-        if self.cleaned_data["tags"]:
-            for tag in self.cleaned_data["tags"]:
-                ce.tags.add(tag)
+        ce.tags.set(self.cleaned_data["tags"])
 
         if self.cleaned_data["picture"]:
             new_pic = CE.models.Picture()

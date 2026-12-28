@@ -3,6 +3,7 @@ import os
 import shutil
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test.utils import override_script_prefix
 from django.urls import reverse
 
 from CE import models
@@ -45,6 +46,29 @@ class TestEditPage(CETestBaseClass):
         self.assertEqual('A new description', ce.description_plain_text)
         self.assertEqual(self.test_data['title'], ce.title)
         self.assertEqual(ce.pk, int(self.test_ce1_pk))
+
+    @override_script_prefix('/')
+    def post_tags(self, ce, tags):
+        self.standard_post['tags'] = tags
+        response = self.client.post(reverse('CE:edit', args=[ce.pk]), self.standard_post)
+        self.assertRedirects(response, reverse('CE:view', args=[ce.pk]),
+                             fetch_redirect_response=False)
+
+    def test_edit_replaces_tags_on_this_event_only(self):
+        ce = models.CultureEvent.objects.get(pk=self.test_ce1_pk)
+        ce.tags.add('keep')
+        other = models.CultureEvent.objects.get(pk=self.test_ce2_pk)
+        other.tags.add(self.test_data['tags'])
+
+        self.post_tags(ce, 'keep, 1-1')
+
+        self.assertCountEqual(ce.tags.names(), ['keep', '1-1 Geography & Weather'])
+        self.assertCountEqual(other.tags.names(), [self.test_data['tags']])
+
+    def test_edit_clears_all_tags(self):
+        ce = models.CultureEvent.objects.get(pk=self.test_ce1_pk)
+        self.post_tags(ce, '')
+        self.assertFalse(ce.tags.exists())
 
     def test_changing_CE_title(self):
         post_data = self.standard_post

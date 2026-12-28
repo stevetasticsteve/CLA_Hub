@@ -2,16 +2,13 @@ import re
 
 import bleach
 from django.core import exceptions
-from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.utils.text import slugify
 from taggit.managers import TaggableManager
 
 import CE.settings
-import people.models
 from CLAHub import tools
 
-integer_regex = re.compile("\d+")
 anchor_regex = re.compile("<a.*?</a>")
 
 
@@ -207,19 +204,8 @@ class Text(models.Model):
             if tools.check_already_imported(self.audio):
                 # don't duplicate audio in uploads during tests
                 self.audio.upload_to = "temp"  # todo duplicates still added
-        # search for integers in speaker field and provide link to profile if found
         if self.speaker_plain_text:
-            integers = re.findall(integer_regex, self.speaker_plain_text)
             self.speaker = bleach.clean(self.speaker_plain_text)
-            for match in integers:
-                try:
-                    link = people.models.Person.objects.get(pk=match)
-                    self.speaker = self.speaker.replace(
-                        match,
-                        '<a href="/clahub/people/' + match + '"> ' + link.name + "</a>",
-                    )
-                except ObjectDoesNotExist:
-                    pass
 
         super(Text, self).save()
 

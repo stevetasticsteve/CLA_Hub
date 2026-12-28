@@ -109,7 +109,7 @@ Use [Docker desktop](https://www.docker.com/products/docker-desktop)
     
 
 ## Running the tests
-python manage.py test CE people
+python manage.py test CE
   
  ## Built with
  [Django](https://www.djangoproject.com/) - the web framework used

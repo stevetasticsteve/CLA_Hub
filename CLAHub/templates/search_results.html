@@ -12,14 +12,6 @@
             <p>No search results</p>
         {% endif %}
 
-    {% elif search_context == 'people' %}
-        <h1>People search results for {{search}}</h1>
-        {% if profiles %}
-            {% include 'people/partial/people_list.html' %}
-        {% else %}
-            <p>No search results</p>
-        {% endif %}
-
     {% elif search_context == 'tags' %}
         <h1>Tag search results for {{search}}</h1>
         {% if Tags %}

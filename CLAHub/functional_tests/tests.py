@@ -66,7 +66,7 @@ class SeleniumTests(StaticLiveServerTestCase):
             'nationals': 'Ulumo',
             'text_title1': 'New text 1',
             'text_title2': 'New text 2',
-            'speaker': 'Steve',  # todo change to an integer to test the auto link. Add a person fixture
+            'speaker': 'Steve',
             'phonetic_text': 'foᵘnɛtɪks',
             'orthographic_text': 'phonetics',
             'discourse_type': '1',

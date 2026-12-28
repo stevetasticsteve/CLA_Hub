@@ -75,6 +75,19 @@ class TestViewPage(TestCase):
         self.assertContains(response, 'foᵘnɛtɪks')
         self.assertContains(response, 'musicFile.ogg')
 
+    def test_view_page_formats_timestamps_and_preserves_case(self):
+        ce = models.CultureEvent.objects.get(pk=1)
+        models.Text(
+            ce=ce,
+            text_title='Timestamped text',
+            orthographic_text='Hello **World** at 0:01:05',
+        ).save()
+        response = self.client.get(reverse('CE:view', args=[ce.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Hello <strong>World</strong>')
+        self.assertContains(response, 'currentTime=65.0')
+        self.assertNotContains(response, 'Checked words in lexicon')
+
     def test_markdown_enabled(self):
         markdown_text = '''
 # This is markdown text
@@ -338,8 +351,8 @@ class TextViewAndGenreTest(TestCase):
         self.assertEqual(len(models.Text.objects.all()), 3, 'setup not functioning')
         response = self.client.get(reverse('CE:texts_home'))
 
-        self.assertContains(response, '<span class="red">ortho</span>1')
-        self.assertContains(response, '<span class="red">ortho</span>2')
+        self.assertContains(response, 'Ortho1')
+        self.assertContains(response, 'Ortho2')
         self.assertContains(response, self.text1.ce)
 
     def test_text_genre_with_data_get_response(self):
@@ -350,8 +363,8 @@ class TextViewAndGenreTest(TestCase):
     def test_text_genre_with_data_content(self):
         response = self.client.get(reverse('CE:text_genre', args='1'))
 
-        self.assertContains(response, '<span class="red">ortho</span>1')
-        self.assertNotContains(response, '<span class="red">ortho</span>2')
+        self.assertContains(response, 'Ortho1')
+        self.assertNotContains(response, 'Ortho2')
 
     def test_text_genre_no_data_get_response(self):
         response = self.client.get(reverse('CE:text_genre', args='5'))

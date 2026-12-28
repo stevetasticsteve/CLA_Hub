@@ -28,8 +28,6 @@ INSTALLED_APPS = [
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
     "CE",
-    "people",
-    "lexicon",
     "taggit",
     "crispy_forms",
     "crispy_bootstrap4",

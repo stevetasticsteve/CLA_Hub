@@ -203,6 +203,17 @@ class TextsModelTest(TestCase):
         text = models.Text(ce=ce, phonetic_text='djaŋɡo', text_title='example text')
         self.assertEqual(str(text), 'example text')
 
+    def test_speaker_plain_text_cleaned_without_person_lookup(self):
+        ce = models.CultureEvent.objects.create(title='Speaker CE')
+        text = models.Text(ce=ce, text_title='t1', speaker_plain_text='123')
+        text.save()
+        self.assertEqual(text.speaker, '123')
+
+        text2 = models.Text(ce=ce, text_title='t2', speaker_plain_text='<b>Steve</b><script>x</script>')
+        text2.save()
+        self.assertNotIn('<script>', text2.speaker)
+        self.assertIn('Steve', text2.speaker)
+
 
 class TagTests(TestCase):
     def test_ocm_slug_dictionary(self):

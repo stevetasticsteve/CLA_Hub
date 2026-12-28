@@ -113,6 +113,48 @@ class NewCEPageTest(CETestBaseClass):
         finally:
             self.cleanup_test_files(int(self.new_ce_pk))
 
+    def test_picture_field_accepts_multiple_files(self):
+        response = self.client.get(reverse('CE:new'))
+        self.assertContains(response,
+                            '<input type="file" name="picture" class="form-control" accept="image/*" '
+                            'id="id_picture" multiple>', html=True)
+
+    def test_new_CE_page_saves_multiple_pictures(self):
+        try:
+            post_data = self.new_post
+            post_data['picture'] = self.get_test_pictures()
+            response = self.client.post(reverse('CE:new'), post_data)
+            self.assertRedirects(response, reverse('CE:view', args=self.new_ce_pk))
+
+            # test every picture is in .db, in the order they were selected
+            pictures = models.Picture.objects.filter(ce=self.new_ce_pk).order_by('pk')
+            self.assertEqual([str(p.picture) for p in pictures],
+                             ['CultureEventFiles/%s/images/test_pic1.jpg' % self.new_ce_pk,
+                              'CultureEventFiles/%s/images/test_pic2.jpg' % self.new_ce_pk])
+            # test every picture is on the file system
+            self.assertEqual(self.get_number_of_uploaded_images(self.new_ce_pk), 2)
+
+            # check every picture is displayed on view page
+            response = self.client.get(reverse('CE:view', args=self.new_ce_pk))
+            for picture in pictures:
+                self.assertContains(response, '<img src="%s"' % picture.picture.url)
+        finally:
+            self.cleanup_test_files(int(self.new_ce_pk))
+
+    def test_new_CE_page_checks_every_picture(self):
+        # Form should be shown again with error message
+        # No extra CE should be added to .db
+        try:
+            post_data = self.new_post
+            not_a_picture = SimpleUploadedFile('not_a_picture.jpg', b'text', content_type='image')
+            post_data['picture'] = [not_a_picture] + self.get_test_pictures()
+            response = self.client.post(reverse('CE:new'), post_data)
+            self.assertContains(response, '<div class="alert alert-danger">picture</div>', html=True)
+            with self.assertRaises(models.CultureEvent.DoesNotExist):
+                models.CultureEvent.objects.get(pk=self.new_ce_pk)
+        finally:
+            self.cleanup_test_files(int(self.new_ce_pk))
+
     # Texts
     def test_new_CE_page_can_save_text_with_audio(self):
         try:

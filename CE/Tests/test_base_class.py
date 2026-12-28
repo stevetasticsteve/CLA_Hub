@@ -1,6 +1,7 @@
 import os
 
 from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 
 from CE import models
@@ -127,6 +128,13 @@ class CETestBaseClass(TestCase):
                          'visit-TOTAL_FORMS': 1,
                          'visit-INITIAL_FORMS': 0
                          }
+
+    def get_test_pictures(self):
+        pictures = []
+        for name in ('test_pic1.jpg', 'test_pic2.jpg'):
+            with open(os.path.join(self.test_files_path, name), 'rb') as file:
+                pictures.append(SimpleUploadedFile(name, file.read(), content_type='image'))
+        return pictures
 
     @staticmethod
     def get_number_of_uploaded_images(ce):

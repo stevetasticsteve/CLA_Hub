@@ -21,6 +21,19 @@ class DateInput(forms.DateInput):
     input_type = "date"
 
 
+class MultipleImageInput(forms.FileInput):
+    allow_multiple_selected = True
+
+
+class MultipleImageField(forms.ImageField):
+    widget = MultipleImageInput
+
+    def clean(self, data, initial=None):
+        # the widget returns a list of files, check that each one is an image
+        clean_image = super().clean
+        return [clean_image(image, initial) for image in data]
+
+
 class CE_EditForm(forms.Form):
     title = forms.CharField(
         required=True,
@@ -81,8 +94,8 @@ class CE_EditForm(forms.Form):
             }
         ),
     )
-    picture = forms.ImageField(
-        required=False, widget=forms.FileInput(attrs={"class": "form-control"})
+    picture = MultipleImageField(
+        required=False, widget=MultipleImageInput(attrs={"class": "form-control"})
     )
 
     def save(self, request, **kwargs):
@@ -101,10 +114,10 @@ class CE_EditForm(forms.Form):
 
         ce.tags.set(self.cleaned_data["tags"])
 
-        if self.cleaned_data["picture"]:
+        for picture in self.cleaned_data["picture"]:
             new_pic = CE.models.Picture()
             new_pic.ce = ce
-            new_pic.picture = self.cleaned_data["picture"]
+            new_pic.picture = picture
             new_pic.save()
 
         if "instance" in kwargs:

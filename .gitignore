@@ -20,6 +20,5 @@ test_highlight.py
 scripts/
 static/
 staticfiles/
-.python-version
 local_settings.py
 CLAHub.json

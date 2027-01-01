@@ -6,7 +6,7 @@ from io import BytesIO
 from PIL import Image, ImageOps
 from django.core.files.uploadedfile import InMemoryUploadedFile
 
-from CLAHub import base_settings
+from CLAHub import settings
 
 logger = logging.getLogger("root")
 
@@ -61,7 +61,7 @@ def check_already_imported(picture):
     # it wouldn't clash with the name previously.
 
     imported_files = list_all_files(
-        os.path.join(base_settings.MEDIA_ROOT, "CultureEventFiles")
+        os.path.join(settings.MEDIA_ROOT, "CultureEventFiles")
     )
 
     if os.path.basename(str(picture)) in imported_files:

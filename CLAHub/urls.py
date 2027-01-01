@@ -13,12 +13,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
+import tomllib
 from django.contrib import admin
-from django.urls import path, include
 from django.contrib.staticfiles.urls import static, staticfiles_urlpatterns
+from django.urls import include, path
+
 from . import settings, views
-from CLAHub.base_settings import CLAHUB_VERSION as version
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -30,5 +30,10 @@ urlpatterns = [
 urlpatterns += staticfiles_urlpatterns()
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-admin.site.site_header = "CLAHub admin v.{version}".format(version=version)
+with open(settings.BASE_DIR / "pyproject.toml", "rb") as f:
+    data = tomllib.load(f)
+
+version = data.get("project", {}).get("version", "0.0.0")
+
+admin.site.site_header = f"CLAHub admin v.{version}"
 admin.site.site_title = "CLAHub"

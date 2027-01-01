@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 from unittest import skip
 
-import CLAHub.base_settings
+import CLAHub.settings
 
 
 class TestLogin(TestCase):
@@ -30,16 +30,16 @@ class TestLogin(TestCase):
         self.assertEqual(response.context["user"].username, "Tester")
 
     def test_unlogged_user_can_access_home_page(self):
-        self.assertFalse(CLAHub.base_settings.LOGIN_EVERYWHERE)
+        self.assertFalse(CLAHub.settings.LOGIN_EVERYWHERE)
         response = self.client.get(reverse("CE:home_page"))
         self.assertEqual(response.status_code, 200)
 
     @skip
     def test_unlogged_user_redirected_if_login_everywhere(self):
         # check the conditional login decorator works if login everywhere is true
-        CLAHub.base_settings.LOGIN_EVERYWHERE = True
+        CLAHub.settings.LOGIN_EVERYWHERE = True
         self.assertTrue(
-            CLAHub.base_settings.LOGIN_EVERYWHERE, "Test settings incorrect"
+            CLAHub.settings.LOGIN_EVERYWHERE, "Test settings incorrect"
         )
         response = self.client.get(reverse("CE:home_page"), follow=True)
         # self.assertEqual(response.status_code, 302)

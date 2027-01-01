@@ -5,7 +5,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 
 from CE import models
-from CLAHub import base_settings
+from CLAHub import settings
 
 
 class CETestBaseClass(TestCase):
@@ -82,15 +82,15 @@ class CETestBaseClass(TestCase):
         self.test_question_pk = str(self.prexisiting_model_objects["Question"] + 1)
         self.new_ce_pk = str(self.prexisiting_model_objects["CE"] + 3)
         self.test_ce1_upload_path = os.path.join(
-            base_settings.MEDIA_ROOT, "CultureEventFiles", str(self.test_ce1_pk)
+            settings.MEDIA_ROOT, "CultureEventFiles", str(self.test_ce1_pk)
         )
         self.test_files_path = os.path.join(
-            base_settings.BASE_DIR, "CLAHub", "assets", "test_data"
+            settings.BASE_DIR, "CLAHub", "assets", "test_data"
         )
         self.test_pic1_path = os.path.join(self.test_files_path, "test_pic1.jpg")
         self.test_audio1_path = os.path.join(self.test_files_path, "test_audio1.mp3")
         self.test_audio2_path = os.path.join(self.test_files_path, "test_audio2.mp3")
-        self.upload_folder = os.path.join(base_settings.MEDIA_ROOT, "CultureEventFiles")
+        self.upload_folder = os.path.join(settings.MEDIA_ROOT, "CultureEventFiles")
 
         # formset IDs are and CEs are picked up through the view normally, but need to be supplied for tests
         # text-0-ce refers is the CE.pk used as foreign key
@@ -151,7 +151,7 @@ class CETestBaseClass(TestCase):
     @staticmethod
     def get_number_of_uploaded_images(ce):
         ce_upload_path = os.path.join(
-            base_settings.MEDIA_ROOT, "CultureEventFiles", str(ce), "images"
+            settings.MEDIA_ROOT, "CultureEventFiles", str(ce), "images"
         )
         try:
             return len(os.listdir(ce_upload_path))
@@ -162,10 +162,10 @@ class CETestBaseClass(TestCase):
     def cleanup_test_files(ce):
         ce = str(ce)
         test_folder_audio = os.path.join(
-            base_settings.MEDIA_ROOT, "CultureEventFiles", ce, "audio"
+            settings.MEDIA_ROOT, "CultureEventFiles", ce, "audio"
         )
         test_folder_images = os.path.join(
-            base_settings.MEDIA_ROOT, "CultureEventFiles", ce, "images"
+            settings.MEDIA_ROOT, "CultureEventFiles", ce, "images"
         )
         folders = [test_folder_audio, test_folder_images]
         test_data = [
@@ -189,7 +189,7 @@ class CETestBaseClass(TestCase):
             except OSError:
                 pass
         example_ce_folder = os.path.join(
-            base_settings.MEDIA_ROOT, "CultureEventFiles", "1", "audio"
+            settings.MEDIA_ROOT, "CultureEventFiles", "1", "audio"
         )
         if os.path.exists(example_ce_folder):
             for f in os.listdir(example_ce_folder):

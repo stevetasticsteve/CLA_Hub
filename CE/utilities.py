@@ -6,11 +6,11 @@ import bleach
 import markdown
 from django.contrib.auth.decorators import login_required
 
-import CLAHub.base_settings
+import CLAHub.settings
 
 
 def conditional_login(func):
-    if CLAHub.base_settings.LOGIN_EVERYWHERE:
+    if CLAHub.settings.LOGIN_EVERYWHERE:
         return login_required(func)
     else:
         return func

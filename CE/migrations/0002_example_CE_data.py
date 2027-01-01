@@ -6,11 +6,11 @@
 from django.db import migrations
 from django.core.files.uploadedfile import SimpleUploadedFile
 from CE import models
-from CLAHub import base_settings
+from CLAHub import settings
 
 import os
 
-example_data_folder = os.path.join(base_settings.BASE_DIR, "CLAHub/assets/example_data")
+example_data_folder = os.path.join(settings.BASE_DIR, "CLAHub/assets/example_data")
 
 
 def insert_example_CEs(apps, schema_editor):

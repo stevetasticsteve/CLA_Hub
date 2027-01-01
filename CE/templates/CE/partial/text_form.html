@@ -1,11 +1,10 @@
 {{ TextForm.management_form }}
 <h2>Texts</h2>
-<small>CLAHub has some automatic <a href="{% url 'text_features' %}">text features</a></small>
 <script type="text/html" id="text-template">
 <div id="text-__prefix__" class="container-fluid border bg-light"  >
     <br>
     <h3>New text</h3>
-    <div class="form-row">
+    <div class="row g-2">
         <div class="col-sm-4">
             {{ TextForm.empty_form.text_title.label_tag }}
             {{ TextForm.empty_form.text_title }}
@@ -20,10 +19,10 @@
         </div>
     </div>
     <br>
-    <div class="form-row">
+    <div class="row g-2">
         <div class="col-sm-6">
-            {{ TextForm.empty_form.speaker_plain_text.label_tag }}
-            {{ TextForm.empty_form.speaker_plain_text }}
+            {{ TextForm.empty_form.speaker.label_tag }}
+            {{ TextForm.empty_form.speaker }}
         </div>
         <div class="col-sm-6">
             {{ TextForm.empty_form.audio.label_tag }}
@@ -31,14 +30,10 @@
         </div>
     </div>
     <br>
-    <div class="form-row">
-        <!-- <div class="col-sm-6">
-            {{ TextForm.empty_form.phonetic_text.label_tag }}
-            {{ TextForm.empty_form.phonetic_text }}
-        </div> -->
+    <div class="row g-2">
         <div class="col-sm-12">
-            {{ TextForm.empty_form.orthographic_text.label_tag }}
-            {{ TextForm.empty_form.orthographic_text }}
+            {{ TextForm.empty_form.transcription.label_tag }}
+            {{ TextForm.empty_form.transcription }}
         </div>
     </div>
 </div>
@@ -51,7 +46,7 @@
         <div class="container-fluid border bg-light my-2" id="text-{{ forloop.counter0 }}">
             {{ text_form.id }}
             <h3>Text {{forloop.counter}}</h3>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-4">
                     {{ text_form.text_title.label_tag }}
                     {{ text_form.text_title }}
@@ -66,10 +61,10 @@
                 </div>
             </div>
             <br>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col-sm-6">
-                    {{ text_form.speaker_plain_text.label_tag }}
-                    {{ text_form.speaker_plain_text }}
+                    {{ text_form.speaker.label_tag }}
+                    {{ text_form.speaker }}
                 </div>
                 <div class="col-sm-6">
                     {{ text_form.audio.label_tag }}
@@ -77,14 +72,10 @@
                 </div>
             </div>
             <br>
-            <div class="form-row">
-                <!-- <div class="col-sm-6">
-                    {{ text_form.phonetic_text.label_tag }}
-                    {{ text_form.phonetic_text }}
-                </div> -->
+            <div class="row g-2">
                 <div class="col-sm-12">
-                    {{ text_form.orthographic_text.label_tag }}
-                    {{ text_form.orthographic_text }}
+                    {{ text_form.transcription.label_tag }}
+                    {{ text_form.transcription }}
                 </div>
             </div>
         </div>
@@ -99,24 +90,28 @@
 <br>
 <!--Script to make new form appear-->
 <script>
-$(document).ready(function() {
-    $('.add-text').click(function(ev) {
-        ev.preventDefault();
-        var count = $('#text-form-container').children().length + $('#text-server-items').children().length -1;
-<!--        Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1  -->
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.add-text').forEach(function(btn) {
+        btn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            var container = document.getElementById('text-form-container');
+            var serverItems = document.getElementById('text-server-items');
+            var count = container.children.length + serverItems.children.length - 1;
+            // Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1
 
-        var tmplMarkup = $('#text-template').html();
-        var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
-        $('div#text-form-container').append(compiledTmpl);
+            var tmplMarkup = document.getElementById('text-template').innerHTML;
+            var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
+            container.insertAdjacentHTML('beforeend', compiledTmpl);
 
-        // update form count
-        $('#id_text-TOTAL_FORMS').attr('value', count+1);
+            // update form count
+            document.getElementById('id_text-TOTAL_FORMS').value = count + 1;
 
-        // some animate to scroll to view our new form
-        var newDiv = 'text-' + count
-        $('html, body').animate({
-                scrollTop: $(`div#${newDiv}`).position().top-10
-            }, 800);
+            // smooth scroll to view our new form
+            var newDiv = document.getElementById('text-' + count);
+            if (newDiv) {
+                newDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
     });
 });
 </script>

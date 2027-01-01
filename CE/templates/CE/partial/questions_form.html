@@ -4,7 +4,7 @@
 <script type="text/html" id="question-template">
 <div id="question-__prefix__" class="container-fluid border bg-light">
     <h3>New Question</h3>
-        <div class="form-row">
+        <div class="row g-2">
             <div class="col">
                 {{ QuestionForm.empty_form.question.label_tag }}
                 {{ QuestionForm.empty_form.question }}
@@ -23,13 +23,13 @@
     <div id="question-server-items">
         {% for question in QuestionForm %}
         <div>
-            <div class="form-row" id="question-{{ forloop.counter0 }}">
+            <div class="row g-2" id="question-{{ forloop.counter0 }}">
                 {{ question.id }}
                 <div class="col">
                 <strong>Question {{forloop.counter}}</strong>
                 </div>
             </div>
-            <div class="form-row">
+            <div class="row g-2">
                 <div class="col">
                     {{ question.question.label_tag }}
                     {{ question.question }}
@@ -52,18 +52,21 @@
 <hr>
 <!--Script to make new form appear-->
 <script>
-$(document).ready(function() {
-    $('.add-question').click(function(ev) {
-        ev.preventDefault();
-        var count = $('#questions-form-container').children().length + $('#question-server-items').children().length - 1;
-        <!--        Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1  -->
-        var tmplMarkup = $('#question-template').html();
-        var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
-        $('div#questions-form-container').append(compiledTmpl);
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.add-question').forEach(function(btn) {
+        btn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            var container = document.getElementById('questions-form-container');
+            var serverItems = document.getElementById('question-server-items');
+            var count = container.children.length + serverItems.children.length - 1;
+            // Div made up of <div>server</div> <div>new</div> <div>new2</div>. Hence count what's in server div and minus 1
+            var tmplMarkup = document.getElementById('question-template').innerHTML;
+            var compiledTmpl = tmplMarkup.replace(/__prefix__/g, count);
+            container.insertAdjacentHTML('beforeend', compiledTmpl);
 
-        // update form count
-        $('#id_question-TOTAL_FORMS').attr('value', count+1);
-
+            // update form count
+            document.getElementById('id_question-TOTAL_FORMS').value = count + 1;
+        });
     });
 });
 </script>

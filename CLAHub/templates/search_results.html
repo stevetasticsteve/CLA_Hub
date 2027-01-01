@@ -1,21 +1,13 @@
 {% extends 'base.html' %}
 
 {% block page_content %}
-<div class="container fluid">
+<div class="container-fluid">
     <br>
     {% include 'partial/search_bar.html' %}
     {% if search_context == 'CE' %}
         <h1>Culture Event search results for {{search}}</h1>
         {% if CEs %}
             {% include 'CE/partial/CE_list.html' %}
-        {% else %}
-            <p>No search results</p>
-        {% endif %}
-
-    {% elif search_context == 'people' %}
-        <h1>People search results for {{search}}</h1>
-        {% if profiles %}
-            {% include 'people/partial/people_list.html' %}
         {% else %}
             <p>No search results</p>
         {% endif %}

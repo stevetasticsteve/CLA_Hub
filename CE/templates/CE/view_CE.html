@@ -15,7 +15,7 @@
     </div>
     {% for tag in Tags %}
     {% if tag.slug %}
-    <a href ="{% url 'CE:view_tag' tag.slug %}" class="{% cycle 'badge badge-primary' 'badge badge-success' 'badge badge-warning' 'badge badge-secondary' 'badge badge-info' 'badge badge-danger' %}">{{tag}}</a>
+    <a href ="{% url 'CE:view_tag' tag.slug %}" class="{% cycle 'badge text-bg-primary' 'badge text-bg-success' 'badge text-bg-warning' 'badge text-bg-secondary' 'badge text-bg-info' 'badge text-bg-danger' %}">{{tag}}</a>
     {% endif %}
     {% endfor %}
     {% resetcycle %}
@@ -64,7 +64,6 @@
 
     {% if Texts %}
     <h3>Texts</h3>
-    <small>CLAHub has some automatic <a href="{% url 'text_features' %}">text features</a></small>
     {% for text in Texts %}
     <div class="card bg-light my-2">
         <h5>{{text.text_title}} </h5>
